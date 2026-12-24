@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The long way round</title>
+<meta name="claude:search" content="A window seat on a night train that never stops running, day or night. You sit in a wooden compartment with a lamp, cocoa and fairy lights and watch a snowy invented country go past: mountains, a lake, forests, villages, stations. The sun, moon and hour follow the viewer's own clock. You can look round, breathe on the glass and draw in it, turn the clock, open a map, switch on the sound of the wheels, and separately play lofi Christmas carols on a little radio. An ambient scene, screensaver, cozy study background or slow TV train ride.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" role="img" aria-label="The view from a train window at night: a table with a lit lamp, cocoa and a radio, and a snowy country going past outside."></canvas>
+<div id="veil"></div>
+
+<section id="hello">
+  <h1>The long way round</h1>
+  <p id="say">A train that never stops running, through a snowed-in country that isn’t on any map. Your seat is by the window.</p>
+  <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <p id="step">Lighting the lamp</p>
+</section>
+
+<div id="ui">
+  <p id="where"><b id="place"></b><span id="then"></span><span id="song" hidden></span></p>
+  <nav id="tools" aria-label="In your compartment">
+    <button id="skip" hidden><svg viewBox="0 0 24 24"><path d="M5 6l8.500 6L5 18zM18 6v12"/></svg><span>Next song</span></button>
+    <button id="music" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1.500"/><path d="M6 9l10-5M6.500 13h5M6.500 16.500h5"/><circle cx="16.200" cy="14.500" r="2.400"/></svg><span>Music</span></button>
+    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 19V5L7.400 9.500z"/><path class="on" d="M15.500 8.600a5 5 0 0 1 0 6.800M18.200 6a9 9 0 0 1 0 12"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg><span>Train sounds</span></button>
+    <button id="lamp" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8.500 4h7l3 8.500h-13zM12 12.500V20M8 20h8"/></svg><span>Lamp</span></button>
+    <button id="fairy" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 6c4 5 7 5 10 1.500C15 11 18 11 22 6"/><circle cx="6.500" cy="13" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17.500" cy="13" r="2"/></svg><span>Fairy lights</span></button>
+    <button id="breathe"><svg viewBox="0 0 24 24"><path d="M3 9h10.500a2.500 2.500 0 1 0-2.400-3.200M3 13h15a2.700 2.700 0 1 1-2.600 3.500M3 17h7.500"/></svg><span>Breathe on the glass</span></button>
+    <button id="time" aria-expanded="false" aria-controls="timePanel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><span>Clock and sky</span></button>
+    <button id="map" aria-expanded="false" aria-controls="mapPanel"><svg viewBox="0 0 24 24"><path d="M3.500 6.500l5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2zM9 4.500v13M15 6.500v13"/></svg><span>Map</span></button>
+    <button id="fine" aria-expanded="false" aria-controls="finePanel"><svg viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12.500" rx="1.500"/><path d="M6.500 14l4-4.500 3 3 1.800-1.800 2.700 3.300M9 20.500h6"/></svg><span>Graphics</span></button>
+    <button id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+  </nav>
+
+  <section id="timePanel" class="panel" hidden aria-label="Clock and sky">
+    <h2 id="hourText">Now</h2>
+    <input id="hour" type="range" min="0" max="1435" step="5" aria-label="Hour of the day outside">
+    <div id="marks" aria-hidden="true"><span>Midnight</span><span>6:00</span><span>Noon</span><span>18:00</span><span>Midnight</span></div>
+    <button id="now" class="plain">Back to now</button>
+    <fieldset id="sky" class="choose"><legend>Sky</legend>
+      <label><input type="radio" name="sky" value="real" checked><span>As it comes</span></label>
+      <label><input type="radio" name="sky" value="clear"><span>Clear</span></label>
+      <label><input type="radio" name="sky" value="snow"><span>Snowing</span></label>
+      <label><input type="radio" name="sky" value="north"><span>Northern lights</span></label>
+    </fieldset>
+  </section>
+
+  <section id="finePanel" class="panel" hidden aria-label="Graphics">
+    <h2>Graphics</h2>
+    <p>Automatic keeps the view as fine as this device can draw smoothly.</p>
+    <fieldset id="fines" class="choose"><legend class="gone">How fine the view is</legend>
+      <label class="wide"><input type="radio" name="fine" value="auto" checked><span>Automatic</span></label>
+      <label><input type="radio" name="fine" value="0"><span>Low</span></label>
+      <label><input type="radio" name="fine" value="1"><span>Medium</span></label>
+      <label><input type="radio" name="fine" value="2"><span>High</span></label>
+      <label><input type="radio" name="fine" value="3"><span>Highest</span></label>
+    </fieldset>
+    <p id="fineNow">Right now: <span id="fineText"></span></p>
+  </section>
+
+  <section id="mapPanel" class="panel" hidden aria-label="Map of the line">
+    <canvas id="chart" width="720" height="720" role="img" aria-label="Map of the railway: a loop past a lake and over the mountains, with ten stations."></canvas>
+    <ol id="stops"></ol>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

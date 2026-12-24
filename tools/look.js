@@ -1,0 +1,9 @@
+// Quick facts about the line and the timetable.
+const fs = require('fs'); (0, eval)(fs.readFileSync(__dirname + '/../docs/country.js', 'utf8')); require('../docs/world.js');
+(async () => { await World.load(); const W = World, f = (t) => `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}`;
+  console.log(`lap ${f(W.lap)} for ${(W.length / 1000).toFixed(1)} km, average ${(W.length / W.lap * 3.6).toFixed(0)} km/h`, W.stations.map((p) => `${p.name} ${f(p.at)}`).join(', '));
+  const u = new Date(2026, 11, 24); let up = null; for (let m = 0; m < 1440; m += 2) { const y = W.sun(W.local(u) + m * 6e4)[1]; if (up !== null && (y > 0) !== up) console.log(y > 0 ? 'sunrise' : 'sunset', f(m * 60)); up = y > 0; }
+  const mo = W.moon(W.local(new Date(2026, 11, 24, 21))); console.log('moon tonight at nine: height', (Math.asin(mo[1]) * 57.3).toFixed(0), 'degrees, lit', (mo.lit * 100).toFixed(0) + '%');
+  let last = W.at(0).s, worst = 0; for (let t = 0.5; t < W.lap; t += 0.5) { const s = W.at(t).s, d = W.gap(s, last); if (d < -1e-6 || d > 13.5) worst++; last = s; } console.log('jumps in the timetable:', worst);
+  let bad = 0, view = { lake: 0, wood: 0, open: 0, town: 0, high: 0 }; for (let s = 0; s < W.length; s += 40) { const t = W.track(s), x = t.x - t.fz * 180, z = t.z + t.fx * 180, h = W.land(x, z); if (h < 0) view.lake++; else if (W.town(x, z) > 0.4) view.town++; else if (W.forest(x, z, h) > 0.5) view.wood++; else if (t.y > 420) view.high++; else view.open++; const t2 = W.nearest(x, z, 400); if (!t2 || Math.abs(t2.d - 180) > 30) bad++; } console.log('out of the window:', Object.entries(view).map(([k, v]) => k + ' ' + (v * 4000 / W.length).toFixed(0) + '%').join(', '), '| lookups off:', bad);
+  const t0 = Date.now(); for (let k = 0; k < 40000; k++) W.groundAt(W.track(k * 3).x + 60, W.track(k * 3).z); console.log('ground lookups', ((Date.now() - t0) / 40).toFixed(1), 'microseconds each'); })();
