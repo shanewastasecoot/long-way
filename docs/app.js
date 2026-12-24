@@ -119,6 +119,9 @@
   $('hour').oninput = () => { turnTo(+$('hour').value); hourWords(); }; $('now').onclick = () => { S.toTurn = 0; hourWords(); };
   for (const r of document.querySelectorAll('#sky input')) { r.checked = r.value === S.sky; r.onchange = () => { S.sky = r.value; store.set('sky', S.sky); if (S.sky === 'north') { const h = ((nowMs() + S.toTurn) / 36e5) % 24; if (h > 6.5 && h < 17.8) turnTo(22 * 60); } hourWords(); }; }
   for (const r of document.querySelectorAll('#fines input')) { r.checked = r.value === String(picked() === null ? 'auto' : picked()); r.onchange = () => { const l = r.value === 'auto' ? null : +r.value; store.set('graphics', l); if (S.ready) { pilot.choose(l); fit(); gaps.length = 0; } setTimeout(fineWords, 700); }; }
+  // The buttons can be put away, all but one small one that brings them back. The page remembers which you chose.
+  const fold = (on) => { $('ui').classList.toggle('small', !!on); $('fold').lastElementChild.textContent = on ? 'Show buttons' : 'Hide buttons'; $('fold').title = on ? 'Show buttons' : ''; if (on) show(''); }; fold(store.get('small', 0));
+  $('fold').onclick = () => { const on = !$('ui').classList.contains('small'); fold(on); store.set('small', on ? 1 : 0); };
   // The panels sit just above the buttons, however many rows those take.
   const lift = () => $('ui').style.setProperty('--up', $('ui').clientHeight - $('tools').offsetTop + 12 + 'px'); if (window.ResizeObserver) { const o = new ResizeObserver(lift); o.observe($('ui')); o.observe($('tools')); } lift();
   let lock = null; $('full').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else { await document.documentElement.requestFullscreen(); lock = await navigator.wakeLock?.request('screen').catch(() => null); } } catch (e) { $('then').textContent = 'Full screen isn’t allowed here. The browser’s own full screen (F11) works too.'; } };

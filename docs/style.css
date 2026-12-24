@@ -21,6 +21,9 @@ button { font: inherit; color: var(--ink); cursor: pointer; }
 #tools button:hover { background: #1d5147; } #tools button:active { background: #0f2c27; } button:focus-visible, input:focus-visible, label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
 #tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 #tools button[aria-pressed=true] svg { color: var(--lamp); } #sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none; } #tools button[aria-expanded=true] { background: #1d5147; }
+/* Put away, the buttons leave only #fold, in the same corner. */
+#tools #fold { flex: none; margin-left: auto; } #ui.small { flex-wrap: nowrap; } #ui.small #tools { flex: none; width: auto; margin-left: auto; } #ui.small #tools button:not(#fold) { display: none; }
+#ui.small #fold { padding: 0 11px; } #ui.small #fold svg { transform: scaleY(-1); } #ui.small #fold span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 
 .panel { position: absolute; right: 20px; bottom: var(--up, 84px); width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - var(--up, 84px) - 16px); overflow: auto; scrollbar-color: #3f6159 transparent; padding: 18px 20px 20px; background: var(--deep); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line), 0 12px 40px #000a; } .panel[hidden] { display: none !important; }
 .panel p { margin: 0; font-size: 15px; } #fineNow { margin-top: 14px; } .wide { grid-column: 1 / -1; } .gone { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
